@@ -34,6 +34,17 @@
     "preview": "https://assetstorev1-prd-cdn.unity3d.com/key-image/b8d99476-d99d-43a8-b43a-deba55bdc053.webp"
   },
   {
+    "id": "substance-painter-war-hospital-export-asset",
+    "name": "Substance Painter War Hospital Export Preset",
+    "description": "C:/Users/<Twoja_Nazwa>/Documents/Adobe/Adobe Substance 3D Painter/assets/export-presets",
+    "tags": [
+      "substancepainter",
+      "config"
+    ],
+    "file": "war_hospital.spexp",
+    "preview": "preview.png"
+  },
+  {
     "id": "third-person-controller-basic-locomotion-free-game",
     "name": "Third Person Controller - Basic Locomotion FREE",
     "description": "Get the Third Person Controller - Basic Locomotion FREE package from Invector and speed up your game development process. Find this & other Game Toolkits options on the Unity Asset Store.",
