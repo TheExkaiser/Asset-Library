@@ -14,5 +14,13 @@
     "tags": ["3d", "model", "weapon", "unity"],
     "file": "sword.fbx",
     "preview": "preview.png"
+  },
+  {
+    "id": "test-asset",
+    "name": "Test Asset",
+    "description": "Asset Testowy",
+    "tags": ["txt"],
+    "file": "test.txt",
+    "preview": "preview.png"
   }
 ]
