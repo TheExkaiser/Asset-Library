@@ -1,0 +1,18 @@
+[
+  {
+    "id": "wooden-floor-pbr",
+    "name": "Wooden Floor PBR",
+    "description": "512px, tileable",
+    "tags": ["pbr", "material", "wood", "blender"],
+    "file": "wooden-floor-pbr.zip",
+    "preview": "preview.png"
+  },
+  {
+    "id": "sword-lowpoly",
+    "name": "Low Poly Sword",
+    "description": "Prosty miecz do testów",
+    "tags": ["3d", "model", "weapon", "unity"],
+    "file": "sword.fbx",
+    "preview": "preview.png"
+  }
+]
