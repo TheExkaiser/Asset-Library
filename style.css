@@ -1,20 +1,18 @@
-/* ===== Kolory i ustawienia w jednym miejscu =====
-   Zmienne CSS (--nazwa) działają jak stałe w C#.
-   Użycie: var(--nazwa) */
+/* ===== Kolory i ustawienia w jednym miejscu ===== */
 :root {
-  --bg: #0f1115;          /* tło strony */
-  --surface: #181b22;     /* tło kafelków */
+  --bg: #0f1115;
+  --surface: #181b22;
   --surface-hover: #1f232c;
   --border: #2a2f3a;
   --text: #e6e8ec;
-  --text-dim: #8b92a0;    /* przygaszony tekst (opisy) */
-  --accent: #7c8cff;      /* kolor akcentu (aktywne tagi, focus) */
-  --radius: 12px;         /* zaokrąglenie rogów */
+  --text-dim: #8b92a0;
+  --accent: #7c8cff;
+  --radius: 12px;
 }
 
 /* ===== Ustawienia ogólne ===== */
 * {
-  box-sizing: border-box; /* padding wlicza się do szerokości elementu */
+  box-sizing: border-box;
 }
 
 body {
@@ -38,16 +36,24 @@ h1 {
   letter-spacing: -0.02em;
 }
 
-/* ===== Wyszukiwarka i tagi ===== */
-#search-area,
-#tags {
+/* ===== Pasek narzędzi, panel tagów, status ===== */
+#toolbar,
+#tag-panel,
+#status {
   max-width: 1200px;
   margin: 0 auto;
   padding: 12px 24px;
 }
 
-#search-area input {
-  width: 100%;
+#toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+#search {
+  flex: 1 1 260px;
   padding: 12px 16px;
   background: var(--surface);
   color: var(--text);
@@ -57,22 +63,69 @@ h1 {
   outline: none;
 }
 
-#search-area input:focus {
+#search:focus {
   border-color: var(--accent);
+}
+
+.size-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+.size-control input {
+  width: 160px;
+  accent-color: var(--accent);
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+#clear-tags {
+  background: none;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+#clear-tags:hover {
+  color: var(--text);
 }
 
 #tags {
   display: flex;
-  flex-wrap: wrap; /* tagi zawijają się do nowej linii */
+  flex-wrap: wrap;
   gap: 8px;
+  max-height: 160px;
+  overflow-y: auto;
 }
 
+#status {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  padding-bottom: 0;
+}
+
+/* ===== Tagi ===== */
 .tag {
   padding: 4px 12px;
   background: var(--surface);
   color: var(--text-dim);
   border: 1px solid var(--border);
-  border-radius: 999px;   /* pełne zaokrąglenie = "pigułka" */
+  border-radius: 999px;
   font-size: 0.85rem;
   cursor: pointer;
   user-select: none;
@@ -83,10 +136,19 @@ h1 {
   border-color: var(--text-dim);
 }
 
-.tag.active {             /* tag, który jest aktualnie wybrany */
+.tag.active {
   background: var(--accent);
   border-color: var(--accent);
   color: #0f1115;
+}
+
+.tag small {
+  opacity: 0.6;
+  margin-left: 4px;
+}
+
+.tag.active small {
+  opacity: 0.8;
 }
 
 /* ===== Siatka kafelków ===== */
@@ -95,8 +157,7 @@ h1 {
   margin: 0 auto;
   padding: 12px 24px 48px;
   display: grid;
-  /* Tyle kolumn, ile się zmieści; każda min. 220px */
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-min, 220px), 1fr));
   gap: 16px;
 }
 
@@ -104,7 +165,7 @@ h1 {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  overflow: hidden;       /* obrazek nie wystaje poza zaokrąglone rogi */
+  overflow: hidden;
   transition: transform 0.15s, background 0.15s;
 }
 
@@ -117,7 +178,7 @@ h1 {
 .thumb {
   aspect-ratio: 1 / 1;
   background: #0b0d11;
-  display: flex;               /* flex pozwala wycentrować napis */
+  display: flex;
   align-items: center;
   justify-content: center;
 }
@@ -165,6 +226,14 @@ h1 {
   font-size: 0.875rem;
 }
 
+/* Tagi wewnątrz kafelków: mniejsze */
+.card-body .tag {
+  display: inline-block;
+  margin: 0 4px 4px 0;
+  padding: 2px 10px;
+  font-size: 0.75rem;
+}
+
 .card-body a {
   color: var(--accent);
   font-size: 0.875rem;
@@ -173,4 +242,12 @@ h1 {
 
 .card-body a:hover {
   text-decoration: underline;
+}
+
+/* Komunikat, gdy nic nie pasuje do filtrów */
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--text-dim);
+  padding: 48px 0;
 }

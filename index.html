@@ -4,26 +4,38 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Asset Library</title>
-
-  <!-- Arkusz stylów, który zrobimy w następnym kroku -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Nagłówek strony -->
   <header>
     <h1>Asset Library</h1>
   </header>
 
-  <!-- Tu później pojawi się wyszukiwarka -->
-  <div id="search-area"></div>
+  <!-- Pasek narzędzi: wyszukiwarka + suwak rozmiaru kafelków -->
+  <div id="toolbar">
+    <input id="search" type="search" placeholder="Szukaj po nazwie, opisie lub tagu...">
+    <label class="size-control">
+      Rozmiar
+      <input id="size" type="range" min="140" max="400" value="220">
+    </label>
+  </div>
 
-  <!-- Tu później pojawią się klikalne tagi -->
-  <div id="tags"></div>
+  <!-- Panel tagów (same tagi wstawi JavaScript do #tags) -->
+  <section id="tag-panel">
+    <div class="panel-head">
+      <span>Tagi</span>
+      <button id="clear-tags" type="button">Wyczyść filtry</button>
+    </div>
+    <div id="tags"></div>
+  </section>
 
-  <!-- Tu JavaScript wstawi kafelki z assetami -->
-    <main id="grid"></main>
-  <!-- Skrypt wczytujemy na końcu, żeby elementy wyżej już istniały -->
+  <!-- Informacja: ile assetów jest widocznych -->
+  <div id="status"></div>
+
+  <!-- Tu JavaScript wstawia kafelki -->
+  <main id="grid"></main>
+
   <script src="app.js"></script>
 </body>
 </html>
