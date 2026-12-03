@@ -20,7 +20,12 @@ function getFileUrl(asset) {
   return `assets/${asset.id}/${asset.file}`;
 }
 
+// Tak samo jak przy pliku: pełny link (http...) zostaje bez zmian,
+// w przeciwnym razie szukamy obrazka w folderze assetu
 function getPreviewUrl(asset) {
+  if (asset.preview.startsWith("http")) {
+    return asset.preview;
+  }
   return `assets/${asset.id}/${asset.preview}`;
 }
 

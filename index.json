@@ -1,26 +1,35 @@
 [
   {
-    "id": "wooden-floor-pbr",
-    "name": "Wooden Floor PBR",
-    "description": "512px, tileable",
-    "tags": ["pbr", "material", "wood", "blender"],
-    "file": "wooden-floor-pbr.zip",
-    "preview": "preview.png"
-  },
-  {
-    "id": "sword-lowpoly",
-    "name": "Low Poly Sword",
-    "description": "Prosty miecz do testów",
-    "tags": ["3d", "model", "weapon", "unity"],
-    "file": "sword.fbx",
-    "preview": "preview.png"
+    "id": "quick-outline",
+    "name": "Quick Outline",
+    "description": "Outline for Unity3D",
+    "tags": [
+      "unity3d"
+    ],
+    "file": "https://assetstore.unity.com/packages/tools/particles-effects/quick-outline-115488",
+    "preview": "https://assetstorev1-prd-cdn.unity3d.com/key-image/61836726-e6bc-4f7d-9a51-5569ef1ae756.webp"
   },
   {
     "id": "test-asset",
     "name": "Test Asset",
     "description": "Asset Testowy",
-    "tags": ["txt"],
+    "tags": [
+      "txt"
+    ],
     "file": "test.txt",
+    "preview": "preview.png"
+  },
+  {
+    "id": "wooden-floor-pbr",
+    "name": "Wooden Floor PBR",
+    "description": "512px, tileable",
+    "tags": [
+      "pbr",
+      "material",
+      "wood",
+      "blender"
+    ],
+    "file": "wooden-floor-pbr.zip",
     "preview": "preview.png"
   }
 ]
