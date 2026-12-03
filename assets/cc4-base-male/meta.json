@@ -1,0 +1,7 @@
+{
+  "name": "CC4 Base Male",
+  "description": ".blend file containing male basemesh from CC4 in UE4 A-Pose. Textures included.",
+  "tags": ["blender", "3d", "basemesh"],
+  "file": "CC4 Base Female.blend",
+  "preview": "Preview.png"
+}
