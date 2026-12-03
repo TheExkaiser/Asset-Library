@@ -24,14 +24,17 @@ function getPreviewUrl(asset) {
 // Zwraca tekst HTML. Backticki ` pozwalają wstawiać zmienne przez ${...},
 // jak interpolacja $"..." w C#.
 function createCard(asset) {
-  // Z tablicy tagów robimy ciąg <span>-ów i łączymy je w jeden tekst
   const tagsHtml = asset.tags
     .map(tag => `<span class="tag">${tag}</span>`)
     .join("");
 
   return `
     <div class="card">
-      <img src="${getPreviewUrl(asset)}" alt="${asset.name}">
+      <div class="thumb">
+        <!-- onerror odpala się, gdy obrazka nie da się wczytać -->
+        <img src="${getPreviewUrl(asset)}" alt="${asset.name}"
+             onerror="this.parentElement.classList.add('no-image')">
+      </div>
       <div class="card-body">
         <h3>${asset.name}</h3>
         <p>${asset.description || ""}</p>

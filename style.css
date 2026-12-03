@@ -113,12 +113,40 @@ h1 {
   transform: translateY(-2px);
 }
 
-.card img {
+/* Pole na podgląd: kwadrat, który trzyma proporcje */
+.thumb {
+  aspect-ratio: 1 / 1;
+  background: #0b0d11;
+  display: flex;               /* flex pozwala wycentrować napis */
+  align-items: center;
+  justify-content: center;
+}
+
+.thumb img {
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;    /* kwadratowy podgląd */
+  height: 100%;
   object-fit: cover;
-  background: #0b0d11;
+}
+
+/* Gdy obrazka brak: chowamy zepsutą ikonkę i pokazujemy napis */
+.thumb.no-image {
+  background: linear-gradient(135deg, #151922, #0b0d11);
+}
+
+.thumb.no-image img {
+  display: none;
+}
+
+.thumb.no-image::after {
+  content: "No image";
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border: 1px dashed var(--border);
+  border-radius: 999px;
 }
 
 .card-body {
