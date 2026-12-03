@@ -69,7 +69,7 @@ function createCard(asset) {
         <p>${asset.description || ""}</p>
         ${tagsHtml}
         <br><br>
-        <a href="${getFileUrl(asset)}" download>Pobierz</a>
+        <a href="${getFileUrl(asset)}" target="_blank" rel="noopener" download>Pobierz</a>
       </div>
     </div>
   `;
