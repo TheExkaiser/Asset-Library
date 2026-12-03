@@ -1,0 +1,7 @@
+{
+  "name": "Blender Hair Cards Setup",
+  "description": "Tweakable hair cards generator for blender. Append this file to your .blend and copy modifiers from Preview object.",
+  "tags": ["blender", "3d", "hair"],
+  "file": "HairSetup.blend",
+  "preview": "Preview.png"
+}
