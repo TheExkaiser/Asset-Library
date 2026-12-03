@@ -2,7 +2,7 @@
   {
     "id": "blender-hair-cards-setup",
     "name": "Blender Hair Cards Setup",
-    "description": "Tweakable hair cards generator for blender. Append this file to your .blend and copy modifiers from Preview object. Textures and shader included.",
+    "description": "Tweakable hair cards generator for blender. \n\nHOW TO USE:\n1. Select scalp model > Shif+A > Curve > Empty Hair.\n2. In Sculpt mode create and manipulate hair guides.\n3. Append this file to your .blend and copy modifiers from Preview object to your hair (not scalp) object. \n\nTextures and shader included.",
     "tags": [
       "blender",
       "3d",
