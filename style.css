@@ -161,6 +161,15 @@ h1 {
   gap: 16px;
 }
 
+/* Tryb zwarty (bardzo małe kafelki): same podglądy, bez tekstu */
+#grid.compact {
+  gap: 8px;
+}
+
+#grid.compact .card-body {
+  display: none;
+}
+
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -181,6 +190,7 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;       /* klik otwiera popup */
 }
 
 .thumb img {
@@ -191,15 +201,18 @@ h1 {
 }
 
 /* Gdy obrazka brak: chowamy zepsutą ikonkę i pokazujemy napis */
-.thumb.no-image {
+.thumb.no-image,
+.modal-preview.no-image {
   background: linear-gradient(135deg, #151922, #0b0d11);
 }
 
-.thumb.no-image img {
+.thumb.no-image img,
+.modal-preview.no-image img {
   display: none;
 }
 
-.thumb.no-image::after {
+.thumb.no-image::after,
+.modal-preview.no-image::after {
   content: "No image";
   color: var(--text-dim);
   font-size: 0.8rem;
@@ -257,14 +270,38 @@ h1 {
   white-space: nowrap;   /* pojedynczy tag nie łamie się na dwie linie */
 }
 
-.card-body a {
+/* Wiersz z linkiem "Pobierz" i przyciskiem "Pokaż więcej" */
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.card-body a,
+.more-btn {
   color: var(--accent);
   font-size: 0.875rem;
   text-decoration: none;
 }
 
-.card-body a:hover {
+.card-body a:hover,
+.more-btn:hover {
   text-decoration: underline;
+}
+
+.more-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Przycisk niewidoczny, ale zajmuje miejsce (kafelki mają równą wysokość) */
+.more-btn.invisible {
+  visibility: hidden;
 }
 
 /* Komunikat, gdy nic nie pasuje do filtrów */
@@ -273,4 +310,100 @@ h1 {
   text-align: center;
   color: var(--text-dim);
   padding: 48px 0;
+}
+
+/* ===== Popup ze szczegółami ===== */
+.modal {
+  position: fixed;
+  inset: 0;                         /* rozciąga się na cały ekran */
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 100;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-box {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;                 /* długa treść przewija się w oknie */
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: var(--text);
+}
+
+.modal-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0b0d11;
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  min-height: 120px;
+}
+
+.modal-preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 50vh;
+  object-fit: contain;
+}
+
+.modal-box h2 {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+  padding-right: 28px;              /* miejsce na przycisk zamknięcia */
+  overflow-wrap: anywhere;
+}
+
+.modal-desc {
+  margin: 0 0 16px;
+  color: var(--text-dim);
+  white-space: pre-wrap;            /* zachowuje akapity z opisu */
+  overflow-wrap: anywhere;
+}
+
+.modal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 20px;
+  background: var(--accent);
+  color: #0f1115;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn:hover {
+  filter: brightness(1.1);
 }

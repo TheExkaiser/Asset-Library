@@ -1,3 +1,7 @@
+// ===== Ustawienia =====
+// Poniżej tej szerokości kafelka (w px) pokazujemy same podglądy, bez tekstu
+const COMPACT_BELOW = 130;
+
 // ===== Stan aplikacji =====
 // Zmienne "globalne" dla całego pliku, jak pola klasy w C#.
 let allAssets = [];             // wszystkie assety z index.json
@@ -77,13 +81,14 @@ function createCard(asset) {
     })
     .join("");
 
+  const id = escapeHtml(asset.id);
   const name = escapeHtml(asset.name);
   const description = escapeHtml(asset.description || "");
   const allTags = escapeHtml(asset.tags.join(", "));
 
   return `
-    <div class="card">
-      <div class="thumb">
+    <div class="card" data-id="${id}">
+      <div class="thumb" title="${name}">
         <img src="${escapeHtml(getPreviewUrl(asset))}" alt="${name}"
              referrerpolicy="no-referrer"
              onerror="this.parentElement.classList.add('no-image')">
@@ -92,7 +97,10 @@ function createCard(asset) {
         <h3 title="${name}">${name}</h3>
         <p title="${description}">${description}</p>
         <div class="card-tags" title="${allTags}">${tagsHtml}</div>
-        <a href="${escapeHtml(getFileUrl(asset))}" target="_blank" rel="noopener" download>Pobierz</a>
+        <div class="card-actions">
+          <a href="${escapeHtml(getFileUrl(asset))}" target="_blank" rel="noopener" download>Pobierz</a>
+          <button type="button" class="more-btn invisible">Pokaż więcej</button>
+        </div>
       </div>
     </div>
   `;
@@ -111,6 +119,22 @@ function renderGrid() {
 
   document.getElementById("status").textContent =
     `Wyświetlono ${visible.length} z ${allAssets.length}`;
+
+  updateTruncation();
+}
+
+// ===== "Pokaż więcej": pokazujemy tylko tam, gdzie coś jest ucięte =====
+// Element jest ucięty, gdy jego zawartość jest większa niż widoczne pole
+// (scrollHeight > clientHeight), albo szersza (scrollWidth > clientWidth).
+function updateTruncation() {
+  document.querySelectorAll(".card").forEach(card => {
+    const parts = card.querySelectorAll("h3, p, .card-tags");
+    const truncated = [...parts].some(el =>
+      el.scrollHeight > el.clientHeight + 1 ||
+      el.scrollWidth > el.clientWidth + 1
+    );
+    card.querySelector(".more-btn").classList.toggle("invisible", !truncated);
+  });
 }
 
 // ===== Panel tagów =====
@@ -153,9 +177,49 @@ function toggleTag(tag) {
   refresh();
 }
 
+// ===== Popup ze szczegółami =====
+function openModal(id) {
+  const asset = allAssets.find(a => a.id === id);
+  if (!asset) return;
+
+  const name = escapeHtml(asset.name);
+
+  const tagsHtml = asset.tags
+    .map(tag => {
+      const active = selectedTags.has(tag) ? "active" : "";
+      const safe = escapeHtml(tag);
+      return `<span class="tag ${active}" data-tag="${safe}">${safe}</span>`;
+    })
+    .join("");
+
+  document.getElementById("modal-content").innerHTML = `
+    <div class="modal-preview">
+      <img src="${escapeHtml(getPreviewUrl(asset))}" alt="${name}"
+           referrerpolicy="no-referrer"
+           onerror="this.parentElement.classList.add('no-image')">
+    </div>
+    <h2>${name}</h2>
+    <p class="modal-desc">${escapeHtml(asset.description || "")}</p>
+    <div class="modal-tags">${tagsHtml}</div>
+    <a class="btn" href="${escapeHtml(getFileUrl(asset))}" target="_blank" rel="noopener" download>Pobierz</a>
+  `;
+
+  document.getElementById("modal").classList.remove("hidden");
+  document.body.style.overflow = "hidden"; // strona pod popupem się nie przewija
+}
+
+function closeModal() {
+  document.getElementById("modal").classList.add("hidden");
+  document.body.style.overflow = "";
+}
+
 // ===== Suwak rozmiaru =====
 function applySize(value) {
-  document.getElementById("grid").style.setProperty("--card-min", value + "px");
+  const grid = document.getElementById("grid");
+  grid.style.setProperty("--card-min", value + "px");
+  // Przy bardzo małych kafelkach chowamy tekst (zob. COMPACT_BELOW)
+  grid.classList.toggle("compact", Number(value) < COMPACT_BELOW);
+  updateTruncation();
 }
 
 // ===== Start aplikacji =====
@@ -168,13 +232,34 @@ async function start() {
     renderGrid();
   });
 
-  // Klik w dowolny tag (w panelu lub na kafelku).
-  // Nasłuchujemy na całej stronie, bo kafelki powstają dynamicznie.
+  // Kliknięcia obsługujemy w jednym miejscu, na całej stronie,
+  // bo kafelki i popup powstają dynamicznie.
   document.addEventListener("click", event => {
-    const el = event.target.closest(".tag[data-tag]");
-    if (el) {
-      toggleTag(el.dataset.tag);
+    // 1. Klik w tag (w panelu, na kafelku lub w popupie)
+    const tagEl = event.target.closest(".tag[data-tag]");
+    if (tagEl) {
+      const inModal = tagEl.closest("#modal");
+      toggleTag(tagEl.dataset.tag);
+      if (inModal) closeModal();   // filtr ustawiony, więc zamykamy popup
+      return;
     }
+
+    // 2. Klik w "Pokaż więcej" lub w podgląd kafelka
+    const card = event.target.closest(".card");
+    if (card && (event.target.closest(".more-btn") || event.target.closest(".thumb"))) {
+      openModal(card.dataset.id);
+      return;
+    }
+
+    // 3. Zamykanie popupu: przycisk × albo klik w ciemne tło
+    if (event.target.closest("#modal-close") || event.target.id === "modal") {
+      closeModal();
+    }
+  });
+
+  // Esc zamyka popup
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeModal();
   });
 
   // Przycisk "Wyczyść filtry"
@@ -187,7 +272,7 @@ async function start() {
   const sizeInput = document.getElementById("size");
   try {
     const saved = localStorage.getItem("cardSize");
-    if (saved) sizeInput.value = saved;
+    if (saved) sizeInput.value = saved;   // przeglądarka sama przytnie do zakresu suwaka
   } catch (e) { /* localStorage może być zablokowany, nic się nie dzieje */ }
 
   applySize(sizeInput.value);
@@ -195,6 +280,9 @@ async function start() {
     applySize(sizeInput.value);
     try { localStorage.setItem("cardSize", sizeInput.value); } catch (e) {}
   });
+
+  // Zmiana rozmiaru okna zmienia szerokość kafelków, więc sprawdzamy ucięcia od nowa
+  window.addEventListener("resize", () => requestAnimationFrame(updateTruncation));
 
   refresh();
 }

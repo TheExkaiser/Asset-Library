@@ -17,7 +17,7 @@
     <input id="search" type="search" placeholder="Szukaj po nazwie, opisie lub tagu...">
     <label class="size-control">
       Rozmiar
-      <input id="size" type="range" min="140" max="400" value="220">
+      <input id="size" type="range" min="40" max="300" value="220">
     </label>
   </div>
 
@@ -35,6 +35,14 @@
 
   <!-- Tu JavaScript wstawia kafelki -->
   <main id="grid"></main>
+
+  <!-- Popup ze szczegółami assetu (zawartość wstawia JavaScript) -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Zamknij">&times;</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>
