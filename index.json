@@ -48,6 +48,32 @@
     "preview": "https://assetstorev1-prd-cdn.unity3d.com/key-image/d28cf7c5-1e07-4494-81e3-bc3ca7539da6.webp"
   },
   {
+    "id": "heavily-rusted-metal-texture-poliigon",
+    "name": "Heavily Rusted Metal Texture - Poliigon",
+    "description": "Download the Heavily Rusted Metal Texture from Poliigon. Over 7,000 studio quality Textures, Models and HDRIs for professional 3D artists.",
+    "tags": [
+      "3d",
+      "pbr",
+      "material",
+      "metal"
+    ],
+    "file": "https://www.poliigon.com/texture/heavily-rusted-metal-texture/3226",
+    "preview": "https://cdn.poliigon.com/assets/3226/119080-1775697654000/900px"
+  },
+  {
+    "id": "lightly-worn-galvanised-metal-texture-poliigon",
+    "name": "Lightly Worn Galvanised Metal Texture - Poliigon",
+    "description": "Download the Lightly Worn Galvanised Metal Texture from Poliigon. Over 7,000 studio quality Textures, Models and HDRIs for professional 3D artists.",
+    "tags": [
+      "3d",
+      "pbr",
+      "material",
+      "metal"
+    ],
+    "file": "https://www.poliigon.com/texture/lightly-worn-galvanised-metal-texture/3129",
+    "preview": "https://cdn.poliigon.com/assets/3129/120874-1775697604000/900px"
+  },
+  {
     "id": "primetween-high-performance-animations-and-sequenc",
     "name": "PrimeTween · High-Performance Animations and Sequences | Animation Tools | Unity Asset Store",
     "description": "Use the PrimeTween · High-Performance Animations and Sequences tool from Kyrylo Kuzyk on your next project. Find this & more animation tools on the Unity Asset Store.",
@@ -71,6 +97,19 @@
     "preview": "https://assetstorev1-prd-cdn.unity3d.com/key-image/61836726-e6bc-4f7d-9a51-5569ef1ae756.webp"
   },
   {
+    "id": "rough-asphalt-texture-gray-poliigon",
+    "name": "Rough Asphalt Texture, Gray - Poliigon",
+    "description": "Download the Rough Asphalt Texture, Gray from Poliigon. Over 7,000 studio quality Textures, Models and HDRIs for professional 3D artists.",
+    "tags": [
+      "3d",
+      "pbr",
+      "material",
+      "ground"
+    ],
+    "file": "https://www.poliigon.com/texture/rough-asphalt-texture-gray/2561",
+    "preview": "https://cdn.poliigon.com/assets/2561/118758-1775697503000/900px"
+  },
+  {
     "id": "simpe-ui-elements",
     "name": "Simple UI Elements",
     "description": "",
@@ -91,6 +130,19 @@
     ],
     "file": "https://assetstore.unity.com/packages/tools/game-toolkits/third-person-controller-basic-locomotion-free-82048",
     "preview": "https://assetstorev1-prd-cdn.unity3d.com/key-image/3c7649fc-fd3c-4fcf-ac14-c4e4d75ad73b.webp"
+  },
+  {
+    "id": "uniform-rusted-surface-texture-poliigon",
+    "name": "Uniform Rusted Surface Texture - Poliigon",
+    "description": "Download the Uniform Rusted Surface Texture from Poliigon. Over 7,000 studio quality Textures, Models and HDRIs for professional 3D artists.",
+    "tags": [
+      "3d",
+      "pbr",
+      "material",
+      "metal"
+    ],
+    "file": "https://www.poliigon.com/texture/uniform-rusted-surface-texture/7642",
+    "preview": "https://cdn.poliigon.com/assets/7642/91127-1775699626000/900px"
   },
   {
     "id": "ux-flat-icons",
