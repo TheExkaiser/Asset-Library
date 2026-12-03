@@ -4,10 +4,22 @@
     "name": "Quick Outline",
     "description": "Outline for Unity3D",
     "tags": [
-      "unity3d"
+      "unity3d",
+      "vfx"
     ],
     "file": "https://assetstore.unity.com/packages/tools/particles-effects/quick-outline-115488",
     "preview": "https://assetstorev1-prd-cdn.unity3d.com/key-image/61836726-e6bc-4f7d-9a51-5569ef1ae756.webp"
+  },
+  {
+    "id": "simpe-ui-elements",
+    "name": "Simple UI Elements",
+    "description": "",
+    "tags": [
+      "unity3d",
+      "ui"
+    ],
+    "file": "https://assetstore.unity.com/packages/2d/gui/icons/simple-ui-elements-53276",
+    "preview": "https://assetstorev1-prd-cdn.unity3d.com/key-image/b8d99476-d99d-43a8-b43a-deba55bdc053.webp"
   },
   {
     "id": "test-asset",
