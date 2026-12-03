@@ -32,7 +32,7 @@
       "3d",
       "basemesh"
     ],
-    "file": "CC4 Base Female.blend",
+    "file": "CC4 Base Male.blend",
     "preview": "Preview.png"
   },
   {
@@ -109,7 +109,8 @@
     "description": "C:/Users/<Twoja_Nazwa>/Documents/Adobe/Adobe Substance 3D Painter/assets/export-presets",
     "tags": [
       "substancepainter",
-      "config"
+      "config",
+      "3d"
     ],
     "file": "war_hospital.spexp",
     "preview": "preview.png"
