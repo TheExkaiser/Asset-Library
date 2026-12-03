@@ -6,12 +6,26 @@ const selectedTags = new Set(); // wybrane tagi (Set = zbiór bez duplikatów)
 
 // ===== Pobieranie danych =====
 async function loadAssets() {
-  const response = await fetch("index.json");
+  // cache: "no-cache" każe przeglądarce za każdym razem zapytać serwer,
+  // czy plik się zmienił (lista assetów ma być zawsze świeża)
+  const response = await fetch("index.json", { cache: "no-cache" });
   return await response.json();
 }
 
+// ===== Bezpieczne wstawianie tekstu do HTML-a =====
+// Zamienia znaki specjalne (np. cudzysłów), żeby nie psuły atrybutów
+// ani struktury strony.
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 // ===== Ścieżki do plików =====
-// Jeśli "file" zaczyna się od "http", to jest pełny link (np. inny serwer).
+// Jeśli wartość zaczyna się od "http", to jest pełny link (np. inny serwer).
 // W przeciwnym razie plik leży w folderze assetu w repo.
 function getFileUrl(asset) {
   if (asset.file.startsWith("http")) {
@@ -20,8 +34,6 @@ function getFileUrl(asset) {
   return `assets/${asset.id}/${asset.file}`;
 }
 
-// Tak samo jak przy pliku: pełny link (http...) zostaje bez zmian,
-// w przeciwnym razie szukamy obrazka w folderze assetu
 function getPreviewUrl(asset) {
   if (asset.preview.startsWith("http")) {
     return asset.preview;
@@ -51,25 +63,36 @@ function matchesFilters(asset) {
 
 // ===== Tworzenie jednego kafelka =====
 function createCard(asset) {
-  const tagsHtml = asset.tags
+  // Wybrane tagi idą na początek, żeby nie zniknęły w ucięciu
+  // (true - false daje 1, więc wybrane lądują przed resztą)
+  const sortedTags = [...asset.tags].sort(
+    (a, b) => selectedTags.has(b) - selectedTags.has(a)
+  );
+
+  const tagsHtml = sortedTags
     .map(tag => {
       const active = selectedTags.has(tag) ? "active" : "";
-      return `<span class="tag ${active}" data-tag="${tag}">${tag}</span>`;
+      const safe = escapeHtml(tag);
+      return `<span class="tag ${active}" data-tag="${safe}">${safe}</span>`;
     })
     .join("");
+
+  const name = escapeHtml(asset.name);
+  const description = escapeHtml(asset.description || "");
+  const allTags = escapeHtml(asset.tags.join(", "));
 
   return `
     <div class="card">
       <div class="thumb">
-        <img src="${getPreviewUrl(asset)}" alt="${asset.name}"
+        <img src="${escapeHtml(getPreviewUrl(asset))}" alt="${name}"
+             referrerpolicy="no-referrer"
              onerror="this.parentElement.classList.add('no-image')">
       </div>
       <div class="card-body">
-        <h3>${asset.name}</h3>
-        <p>${asset.description || ""}</p>
-        ${tagsHtml}
-        <br><br>
-        <a href="${getFileUrl(asset)}" target="_blank" rel="noopener" download>Pobierz</a>
+        <h3 title="${name}">${name}</h3>
+        <p title="${description}">${description}</p>
+        <div class="card-tags" title="${allTags}">${tagsHtml}</div>
+        <a href="${escapeHtml(getFileUrl(asset))}" target="_blank" rel="noopener" download>Pobierz</a>
       </div>
     </div>
   `;
@@ -108,7 +131,8 @@ function renderTags() {
   document.getElementById("tags").innerHTML = sorted
     .map(tag => {
       const active = selectedTags.has(tag) ? "active" : "";
-      return `<span class="tag ${active}" data-tag="${tag}">${tag} <small>${counts[tag]}</small></span>`;
+      const safe = escapeHtml(tag);
+      return `<span class="tag ${active}" data-tag="${safe}">${safe} <small>${counts[tag]}</small></span>`;
     })
     .join("");
 }
