@@ -36,6 +36,18 @@
     "preview": "Preview.png"
   },
   {
+    "id": "daz-cod-mw2-lara-croft-for-g8f",
+    "name": "COD MW2 Lara Croft for G8F",
+    "description": "COD MW2 Lara Croft for Genesis 8 Female.",
+    "tags": [
+      "daz",
+      "character",
+      "genesis 8"
+    ],
+    "file": "https://render-state.to/3d/cod-mw2-lara-croft-for-g8f",
+    "preview": "https://render-state.to/wp-content/uploads/2026/04/COD-MW2-Lara-Croft-for-G8F.jpg"
+  },
+  {
     "id": "daz-dForce-Lady-XMas-for-Genesis-8-Females-and-Genesis-9",
     "name": "dForce Lady XMas for Genesis 8 Females and Genesis 9",
     "description": "dForce Lady XMas is a new high quality clothing package for Genesis 8 Female(s) and Genesis 9.\nIt's composed of 6 independent clothing pieces, 4 fur props and 4 different texture styles for each item.",
@@ -221,6 +233,18 @@
     ],
     "file": "https://assetstore.unity.com/packages/tools/game-toolkits/third-person-controller-basic-locomotion-free-82048",
     "preview": "https://assetstorev1-prd-cdn.unity3d.com/key-image/3c7649fc-fd3c-4fcf-ac14-c4e4d75ad73b.webp"
+  },
+  {
+    "id": "daz-tr-lara-croft-for-g8f",
+    "name": "TR Lara Croft for G8F",
+    "description": "TR Lara Croft for G8F and Daz Studio.\n\nThis set includes:Head and Body Morphs,iRay Skin Material preset,Cleveage Morph,Body Details Morph,Materials,Eyelashes,Hair,Outfit 1(Tanktop,Pants,Boots,Gloves,Holster,Harness) + Alt Material,Outfit 2(Tanktop, Shorts,Boots 2,Gloves 2,Holster 2,Backpack),Outfit 3(Tanktop,Shorts),Guns For Left and Right Hands,Hand Pose For Left and Right Hands(Guns),Zero Hand Pose,Acessories(Back Satchels,Pouches,Knives,Iceaxes,Walkietalkie,Rope,Flaslight,Crampons)",
+    "tags": [
+      "daz",
+      "characters",
+      "genesis 8"
+    ],
+    "file": "https://render-state.to/3d/tr-lara-croft-for-g8f/",
+    "preview": "https://render-state.to/wp-content/uploads/2026/11/TR-Lara-Croft-for-G8F.jpg"
   },
   {
     "id": "daz-TX-Lara-C-Premium-Pack-G9881",
