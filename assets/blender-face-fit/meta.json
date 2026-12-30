@@ -1,0 +1,6 @@
+{
+  "name": "Face Fit",
+  "description": "Addon for matching face to photo",
+  "tags": ["blender"],
+  "file": "daz_face_fit.py"
+}
